@@ -304,7 +304,6 @@
     .shows-track::-webkit-scrollbar { display: none; }
     .car-item { flex: 0 0 var(--cw, 64%); scroll-snap-align: center; display: flex; flex-direction: column; gap: 6px;
       transition: transform .35s var(--ease), opacity .35s var(--ease), border-color .35s, box-shadow .35s; transform-origin: center; cursor: pointer; }
-    .shows-track.wide .car-item { scroll-snap-align: start; }
     .car-item .show-date { display: flex; align-items: baseline; gap: 10px; text-align: start; min-width: 0; margin-bottom: 4px; }
     .car-item .show-day { font-size: 3rem; }
     .car-item.is-center { cursor: default; border-color: rgba(226,185,168,.45);
@@ -498,8 +497,8 @@
         // מסך רחב: 3 כרטיסים מלאים זה לצד זה. טלפון: כרטיס במרכז + קצוות של השכנים
         const cw = wide ? (w - 2 * GAP) / 3 : w * 0.64;
         track.style.setProperty('--cw', cw + 'px');
-        track.style.paddingInline = wide ? '0px' : ((w - cw) / 2) + 'px';
-        track.classList.toggle('wide', wide);
+        // ריווח בקצוות כדי שגם הקונצרט הראשון והאחרון יוכלו לעמוד באמצע
+        track.style.paddingInline = ((w - cw) / 2) + 'px';
       }
       function update() {
         const r = track.getBoundingClientRect(), c = r.left + r.width / 2;
@@ -530,14 +529,8 @@
       const first = items.find(el => el.dataset.date >= today) || items[items.length - 1];
       requestAnimationFrame(() => {
         const r = track.getBoundingClientRect();
-        if (track.classList.contains('wide')) {
-          // הקונצרט הקרוב באמצע (או ראשון מימין, אם הוא הראשון ברשימה)
-          const i = Math.max(items.indexOf(first) - 1, 0), b = items[i].getBoundingClientRect();
-          track.scrollLeft += b.right - r.right;
-        } else {
-          const b = first.getBoundingClientRect();
-          track.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2);
-        }
+        const b = first.getBoundingClientRect();
+        track.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2);
         update();
       });
       box.classList.toggle('single', items.length < 2);
