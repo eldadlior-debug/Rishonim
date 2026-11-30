@@ -1,0 +1,117 @@
+# הגדרות פאנל הניהול (Sveltia CMS)
+# כל שמירה בפאנל = שינוי בגיטהאב = GitHub Pages מעדכן את האתר אוטומטית (חינם)
+backend:
+  name: github
+  repo: eldadlior-debug/rishonim
+  branch: main
+
+locale: he
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+
+collections:
+  - name: "pages"
+    label: "דפי האתר"
+    files:
+      - name: "home"
+        label: "דף הבית"
+        file: "content/home.json"
+        format: "json"
+        fields:
+          - { name: "site_title", label: "כותרת הלשונית בדפדפן", widget: "string" }
+
+          - name: "hero"
+            label: "חלק עליון (באנר)"
+            widget: "object"
+            fields:
+              - { name: "kicker", label: "תגית קטנה מעל הכותרת (להשאיר ריק כדי להסתיר)", widget: "string", required: false }
+              - { name: "title", label: "כותרת ראשית", widget: "string" }
+              - { name: "subtitle", label: "משפט משנה (להשאיר ריק כדי להסתיר)", widget: "text", required: false }
+              - { name: "image", label: "תמונת רקע", widget: "image", required: false }
+              - { name: "button_text", label: "טקסט הכפתור", widget: "string" }
+              - { name: "button_link", label: "קישור הכפתור", widget: "string", default: "#contact" }
+
+          - { name: "shows_title", label: "כותרת – הופעות", widget: "string" }
+          - { name: "shows_empty", label: "טקסט כשאין הופעות", widget: "text" }
+          - name: "shows"
+            label: "הופעות"
+            label_singular: "הופעה"
+            widget: "list"
+            summary: "{{title}}"
+            fields:
+              - { name: "day", label: "יום", widget: "select", options: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"] }
+              - { name: "month", label: "חודש", widget: "select", options: [{ label: "ינואר", value: "01" }, { label: "פברואר", value: "02" }, { label: "מרץ", value: "03" }, { label: "אפריל", value: "04" }, { label: "מאי", value: "05" }, { label: "יוני", value: "06" }, { label: "יולי", value: "07" }, { label: "אוגוסט", value: "08" }, { label: "ספטמבר", value: "09" }, { label: "אוקטובר", value: "10" }, { label: "נובמבר", value: "11" }, { label: "דצמבר", value: "12" }] }
+              - { name: "year", label: "שנה", widget: "select", options: ["2026", "2027", "2028"] }
+              - { name: "time", label: "שעה (למשל 20:30)", widget: "string", required: false }
+              - { name: "title", label: "שם ההופעה", widget: "string" }
+              - { name: "venue", label: "מקום", widget: "string", required: false }
+              - { name: "city", label: "עיר", widget: "string", required: false }
+              - { name: "ticket_link", label: "קישור לכרטיסים (לא חובה)", widget: "string", required: false }
+              - { name: "ticket_text", label: "טקסט כפתור הכרטיסים", widget: "string", required: false, default: "לכרטיסים" }
+
+          - name: "about"
+            label: "מי אנחנו"
+            widget: "object"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "טקסט", widget: "text" }
+              - { name: "image", label: "תמונה (לא חובה)", widget: "image", required: false }
+
+          - { name: "musicians_title", label: "כותרת – נגני ההרכב", widget: "string", required: false }
+          - name: "musicians"
+            label: "נגני ההרכב"
+            label_singular: "נגן"
+            widget: "list"
+            required: false
+            fields:
+              - { name: "name", label: "שם", widget: "string" }
+              - { name: "image", label: "תמונה", widget: "image", required: false }
+              - { name: "bio", label: "קורות חיים קצרים", widget: "text" }
+              - name: "crop"
+                label: "איזה חלק של התמונה יופיע"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "למעלה", value: "top" }
+                  - { label: "למטה", value: "bottom" }
+                  - { label: "משמאל", value: "left" }
+                  - { label: "מימין", value: "right" }
+                  - { label: "למעלה משמאל", value: "top-left" }
+                  - { label: "למעלה מימין", value: "top-right" }
+                  - { label: "למטה משמאל", value: "bottom-left" }
+                  - { label: "למטה מימין", value: "bottom-right" }
+
+          - { name: "services_title", label: "כותרת – מה אנחנו מציעים", widget: "string" }
+          - name: "services"
+            label: "כרטיסים – מה אנחנו מציעים"
+            label_singular: "כרטיס"
+            widget: "list"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "תיאור", widget: "text" }
+
+          - { name: "gallery_title", label: "כותרת הגלריה", widget: "string" }
+          - name: "gallery"
+            label: "תמונות בגלריה"
+            label_singular: "תמונה"
+            widget: "list"
+            required: false
+            fields:
+              - { name: "image", label: "תמונה", widget: "image" }
+              - { name: "caption", label: "כיתוב", widget: "string", required: false }
+
+          - name: "contact"
+            label: "יצירת קשר"
+            widget: "object"
+            fields:
+              - { name: "title", label: "כותרת", widget: "string" }
+              - { name: "text", label: "טקסט", widget: "text" }
+              - { name: "whatsapp", label: "וואטסאפ (מספר בפורמט 9725...)", widget: "string", required: false }
+              - { name: "whatsapp_button", label: "טקסט כפתור הוואטסאפ", widget: "string", required: false }
+              - { name: "phone", label: "טלפון", widget: "string", required: false }
+              - { name: "email", label: "אימייל", widget: "string", required: false }
+
+          - { name: "footer_text", label: "טקסט בתחתית", widget: "string" }
