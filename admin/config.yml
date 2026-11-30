@@ -47,6 +47,7 @@ collections:
               - { name: "title", label: "שם ההופעה", widget: "string" }
               - { name: "venue", label: "מקום", widget: "string", required: false }
               - { name: "city", label: "עיר", widget: "string", required: false }
+              - { name: "program", label: "תוכנית הקונצרט (לא חובה)", widget: "text", required: false }
               - { name: "ticket_link", label: "קישור לכרטיסים (לא חובה)", widget: "string", required: false }
               - { name: "ticket_text", label: "טקסט כפתור הכרטיסים", widget: "string", required: false, default: "לכרטיסים" }
 
