@@ -304,7 +304,14 @@
 
   <section class="hero">
     <div class="hero-bg" id="hero-bg"></div>
-    <!-- וידאו הבאנר יתווסף כשיהיה (intro + idle, 1920/1280, MP4+WebM) -->
+    <!-- וידאו הבאנר: שני קטעים עם מעבר פייד ארוך, בלולאה בלי קפיצה. 1920 למחשב, 1280 לטלפון, בלי שמע -->
+    <video class="hero-video" id="hero-loop" autoplay muted loop playsinline preload="auto"
+           poster="video/hero-poster.jpg" aria-hidden="true">
+      <source src="video/hero-loop-1280.webm" type="video/webm" media="(max-width: 900px)">
+      <source src="video/hero-loop-1280.mp4" type="video/mp4" media="(max-width: 900px)">
+      <source src="video/hero-loop-1920.webm" type="video/webm">
+      <source src="video/hero-loop-1920.mp4" type="video/mp4">
+    </video>
     <div class="wrap hero-content">
       <span class="kicker" id="hero-kicker"></span>
       <div class="title-block">
@@ -458,6 +465,8 @@
   <script>
     (function () {
       const intro = document.getElementById('hero-video'), idle = document.getElementById('hero-idle');
+      const loopV = document.getElementById('hero-loop');
+      if (loopV && matchMedia('(prefers-reduced-motion: reduce)').matches) loopV.remove();
       if (!intro || !idle) return;   // אין עדיין וידאו
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); idle.remove(); return; }
       // opening plays once, then the quiet loop continues from the exact same frame
