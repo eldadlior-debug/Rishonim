@@ -305,13 +305,9 @@
   <section class="hero">
     <div class="hero-bg" id="hero-bg"></div>
     <!-- וידאו הבאנר: שני קטעים עם מעבר פייד ארוך, בלולאה בלי קפיצה. 1920 למחשב, 1280 לטלפון, בלי שמע -->
-    <video class="hero-video" id="hero-loop" autoplay muted loop playsinline preload="auto"
-           poster="video/hero-poster.jpg" aria-hidden="true">
-      <source src="video/hero-loop-1280.webm" type="video/webm" media="(max-width: 900px)">
-      <source src="video/hero-loop-1280.mp4" type="video/mp4" media="(max-width: 900px)">
-      <source src="video/hero-loop-1920.webm" type="video/webm">
-      <source src="video/hero-loop-1920.mp4" type="video/mp4">
-    </video>
+    <video class="hero-video" id="hero-loop" autoplay muted loop playsinline webkit-playsinline preload="auto"
+           poster="video/hero-poster.jpg" aria-hidden="true"
+           data-src-small="video/hero-loop-1280" data-src-large="video/hero-loop-1920"></video>
     <div class="wrap hero-content">
       <span class="kicker" id="hero-kicker"></span>
       <div class="title-block">
@@ -465,8 +461,25 @@
   <script>
     (function () {
       const intro = document.getElementById('hero-video'), idle = document.getElementById('hero-idle');
+      // וידאו הבאנר בלולאה: בוחרים קובץ לפי גודל המסך והדפדפן, ומוודאים שהוא באמת מתנגן
       const loopV = document.getElementById('hero-loop');
-      if (loopV && matchMedia('(prefers-reduced-motion: reduce)').matches) loopV.remove();
+      if (loopV) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) loopV.remove();
+        else {
+          const base = innerWidth <= 900 ? loopV.dataset.srcSmall : loopV.dataset.srcLarge;
+          const apple = /Apple/.test(navigator.vendor || '') || /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+          const webm = !apple && loopV.canPlayType('video/webm; codecs="vp9"');
+          loopV.muted = true; loopV.defaultMuted = true; loopV.setAttribute('muted', '');
+          loopV.src = base + (webm ? '.webm' : '.mp4');
+          loopV.addEventListener('error', () => { if (webm && !loopV.src.endsWith('.mp4')) { loopV.src = base + '.mp4'; tryPlay(); } }, true);
+          const tryPlay = () => { const p = loopV.play(); if (p && p.catch) p.catch(() => {}); };
+          tryPlay();
+          loopV.addEventListener('loadeddata', tryPlay, { once: true });
+          // אם הדפדפן חסם הפעלה אוטומטית (למשל במצב חיסכון בסוללה) – מתחילים בנגיעה או בגלילה הראשונה
+          ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, () => { if (loopV.paused) tryPlay(); }, { once: true, passive: true }));
+          document.addEventListener('visibilitychange', () => { if (!document.hidden && loopV.paused) tryPlay(); });
+        }
+      }
       if (!intro || !idle) return;   // אין עדיין וידאו
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { intro.remove(); idle.remove(); return; }
       // opening plays once, then the quiet loop continues from the exact same frame
