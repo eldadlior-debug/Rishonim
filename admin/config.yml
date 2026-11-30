@@ -29,7 +29,22 @@ collections:
               - { name: "title", label: "כותרת ראשית", widget: "string" }
               - { name: "subtitle", label: "משפט משנה (להשאיר ריק כדי להסתיר)", widget: "text", required: false }
               - { name: "image", label: "תמונת רקע", widget: "image", required: false }
-              - { name: "button_text", label: "טקסט הכפתור", widget: "string" }
+              - name: "crop"
+                label: "איזה חלק של תמונת הרקע יופיע"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "למעלה", value: "top" }
+                  - { label: "למטה", value: "bottom" }
+                  - { label: "משמאל", value: "left" }
+                  - { label: "מימין", value: "right" }
+                  - { label: "למעלה משמאל", value: "top-left" }
+                  - { label: "למעלה מימין", value: "top-right" }
+                  - { label: "למטה משמאל", value: "bottom-left" }
+                  - { label: "למטה מימין", value: "bottom-right" }
+              - { name: "button_text", label: "טקסט הכפתור (להשאיר ריק כדי להסתיר את הכפתור)", widget: "string", required: false }
               - { name: "button_link", label: "קישור הכפתור", widget: "string", default: "#contact" }
 
           - { name: "shows_title", label: "כותרת – הופעות", widget: "string" }
@@ -58,6 +73,21 @@ collections:
               - { name: "title", label: "כותרת", widget: "string" }
               - { name: "text", label: "טקסט", widget: "text" }
               - { name: "image", label: "תמונה (לא חובה)", widget: "image", required: false }
+              - name: "crop"
+                label: "איזה חלק של התמונה יופיע"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "למעלה", value: "top" }
+                  - { label: "למטה", value: "bottom" }
+                  - { label: "משמאל", value: "left" }
+                  - { label: "מימין", value: "right" }
+                  - { label: "למעלה משמאל", value: "top-left" }
+                  - { label: "למעלה מימין", value: "top-right" }
+                  - { label: "למטה משמאל", value: "bottom-left" }
+                  - { label: "למטה מימין", value: "bottom-right" }
 
           - { name: "musicians_title", label: "כותרת – נגני ההרכב", widget: "string", required: false }
           - name: "musicians"
@@ -103,6 +133,21 @@ collections:
             fields:
               - { name: "image", label: "תמונה", widget: "image" }
               - { name: "caption", label: "כיתוב", widget: "string", required: false }
+              - name: "crop"
+                label: "איזה חלק של התמונה יופיע"
+                widget: "select"
+                required: false
+                default: "center"
+                options:
+                  - { label: "מרכז", value: "center" }
+                  - { label: "למעלה", value: "top" }
+                  - { label: "למטה", value: "bottom" }
+                  - { label: "משמאל", value: "left" }
+                  - { label: "מימין", value: "right" }
+                  - { label: "למעלה משמאל", value: "top-left" }
+                  - { label: "למעלה מימין", value: "top-right" }
+                  - { label: "למטה משמאל", value: "bottom-left" }
+                  - { label: "למטה מימין", value: "bottom-right" }
 
           - name: "contact"
             label: "יצירת קשר"

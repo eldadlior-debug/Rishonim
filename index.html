@@ -256,12 +256,46 @@
     .contact-lines a.main.wa:hover { color: #232a0e; box-shadow: 0 16px 40px -8px rgba(200,210,120,.6), inset 0 1px 0 rgba(255,255,255,.7); }
     .wa-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
     .show-program { margin-top: 6px; font-size: .92rem; color: var(--muted); line-height: 1.5; }
-    .kicker[hidden], #about-img[hidden], #hero-subtitle[hidden] { display: none; }
+    .kicker[hidden], #about-img[hidden], #hero-subtitle[hidden], #hero-btn[hidden] { display: none; }
     @media (prefers-reduced-motion: reduce) {
       #fall-feather { display: none; }
       .hero-content > *, .title-block > h1, .hero .title-block > p, .title-block > #hero-btn, .hero h1 span { animation: none; opacity: 1; transform: none; }
       #dust { display: none; }
     }
+    /* ================= זהות רביעיית ראשונים: אספרסו וקרם (חם, רך, קלאסי) ================= */
+    :root { --bg: #1e1713; --bg-2: #2a211c; --text: #f3e9de; --muted: #bcaa9a; --ember: #c4917f; --gold: #c4917f;
+            --glass: rgba(255,240,225,.05); --glass-border: rgba(236,213,203,.12); }
+    body { background: radial-gradient(ellipse 90% 45% at 50% 0%, #2b211b, transparent 70%), var(--bg); }
+    .hero-bg { background-position: 50% 50%; }
+    /* הצללה כהה ורכה מאחורי הכותרת, כדי שתהיה קריאה על התמונה */
+    .hero::after { background:
+        radial-gradient(ellipse 85% 38% at 50% 42%, rgba(22,15,12,.62), transparent 78%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(30,23,19,0) 35%),
+        linear-gradient(180deg, rgba(25,18,14,.6), rgba(25,18,14,.5) 60%, rgba(25,18,14,.3)); }
+    .title-block > h1 { filter: drop-shadow(0 2px 14px rgba(0,0,0,.75)) drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+    .hero h1 span { background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.8) 50%, transparent 60%) no-repeat, linear-gradient(180deg, #fbf3ea, #e7cbbf);
+      background-size: 250% 100%, 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .title-block > h1::after, h2::after { background: linear-gradient(90deg, transparent, #c4917f, transparent); }
+    .card { background: rgba(255,240,225,.045); border-color: var(--glass-border); }
+    .card:hover { border-color: rgba(196,145,127,.4); }
+    .card h3, .show-day { color: #e2b9a8; }
+    .kicker { color: #e2b9a8; border-color: rgba(226,185,168,.45); }
+    .btn, .contact-lines a.main { background: linear-gradient(135deg, #f0dcd2, #c4917f); color: #2a1a15;
+      box-shadow: 0 10px 26px -12px rgba(196,145,127,.5), inset 0 1px 0 rgba(255,255,255,.45); }
+    .btn:hover, .contact-lines a.main:hover { color: #2a1a15; box-shadow: 0 14px 34px -12px rgba(196,145,127,.6), inset 0 1px 0 rgba(255,255,255,.45); }
+    #hero-btn { background: linear-gradient(135deg, #fff7f1, #ead2c6); color: #2f1f19; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5), inset 0 1px 0 #fff; }
+    #hero-btn:hover { color: #2f1f19; box-shadow: 0 14px 36px -10px rgba(0,0,0,.55), inset 0 1px 0 #fff; }
+    .contact-lines a:not(.main) { border-color: rgba(236,213,203,.2); }
+    #about-img, .gallery figure { border-radius: 14px; }
+    /* שמות הנגנים על התמונות: בולטים */
+    .musician-name { color: #fff; font-size: 1.7rem; padding: 34px 14px 10px; text-shadow: 0 1px 3px rgba(0,0,0,.85);
+      background: linear-gradient(180deg, rgba(20,14,11,0) 0%, rgba(20,14,11,.72) 45%, rgba(20,14,11,.92) 100%); }
+    /* חלון הנגן: הילה ורודה-קרם חמה */
+    .musician-dialog { background: linear-gradient(160deg, #2e241e, #1c1512); border-color: rgba(226,185,168,.4);
+      box-shadow: 0 30px 80px -30px rgba(226,185,168,.35), 0 0 50px -12px rgba(226,185,168,.2); }
+    .musician-dialog h3 { color: #e2b9a8; }
+    .musician-dialog::backdrop { background: radial-gradient(ellipse 70% 55% at 50% 52%, rgba(226,185,168,.12), transparent 70%), rgba(15,10,8,.8); }
+    .musician-dialog .close:hover { color: #e2b9a8; border-color: rgba(226,185,168,.5); }
   </style>
 </head>
 <body>
@@ -346,13 +380,14 @@
       .then(d => {
         document.title = d.site_title || document.title;
 
-        if (d.hero.image) $('hero-bg').style.backgroundImage = `url("${rel(d.hero.image)}")`;
+        if (d.hero.image) { $('hero-bg').style.backgroundImage = `url("${rel(d.hero.image)}")`; $('hero-bg').style.backgroundPosition = posOf(d.hero); }
         $('hero-kicker').textContent = d.hero.kicker || '';
         $('hero-kicker').hidden = !d.hero.kicker;
         $('hero-title').textContent = d.hero.title;
         $('hero-subtitle').textContent = d.hero.subtitle || '';
         $('hero-subtitle').hidden = !d.hero.subtitle;
-        $('hero-btn').textContent = d.hero.button_text;
+        $('hero-btn').textContent = d.hero.button_text || '';
+        $('hero-btn').hidden = !d.hero.button_text;
         $('hero-btn').href = d.hero.button_link || '#contact';
 
         const months = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -393,7 +428,7 @@
 
         $('about-title').textContent = d.about.title;
         $('about-text').textContent = d.about.text;
-        if (d.about.image) $('about-img').src = rel(d.about.image);
+        if (d.about.image) { $('about-img').src = rel(d.about.image); $('about-img').style.objectPosition = posOf(d.about); }
         $('about-img').hidden = !d.about.image;
 
         $('services-title').textContent = d.services_title;
@@ -403,7 +438,7 @@
         $('gallery-section').hidden = !(d.gallery || []).filter(g => g.image).length;
         $('gallery-title').textContent = d.gallery_title;
         $('gallery').innerHTML = (d.gallery || []).map(g =>
-          `<figure><img src="${esc(g.image)}" alt="${esc(g.caption)}" loading="lazy">
+          `<figure><img src="${esc(rel(g.image))}" alt="${esc(g.caption)}" loading="lazy" style="object-position:${posOf(g)}">
            ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
 
         const c = d.contact || {};
@@ -433,14 +468,14 @@
     })();
   </script>
   <script>
-    // אבק שמרחף ברוח לאורך כל הדף ומגיב בעדינות לגלילה
+    // אבק בגווני קרם וורוד-אבק שמרחף ברוח לאורך כל הדף ומגיב בעדינות לגלילה
     (function () {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const cv = document.getElementById('dust'), ctx = cv.getContext('2d');
       let W, H, last = scrollY, push = 0; const P = [];
       function make(x) {
         return { x, y: Math.random() * H, r: Math.random() * 1.5 + .4, z: Math.random() * .7 + .3,
-                 vx: -(Math.random() * .25 + .08), ph: Math.random() * 6.28, c: Math.random() < .35 ? '255,106,43' : '255,190,110' };
+                 vx: -(Math.random() * .25 + .08), ph: Math.random() * 6.28, c: Math.random() < .35 ? '196,145,127' : '236,213,203' };
       }
       function size() {
         const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
