@@ -296,6 +296,30 @@
     .musician-dialog h3 { color: #e2b9a8; }
     .musician-dialog::backdrop { background: radial-gradient(ellipse 70% 55% at 50% 52%, rgba(226,185,168,.12), transparent 70%), rgba(15,10,8,.8); }
     .musician-dialog .close:hover { color: #e2b9a8; border-color: rgba(226,185,168,.5); }
+    /* ================= קרוסלת קונצרטים ================= */
+    .shows-carousel { position: relative; margin-top: 6px; }
+    .shows-carousel[hidden] { display: none; }
+    .shows-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      padding-block: 18px 26px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .shows-track::-webkit-scrollbar { display: none; }
+    .car-item { flex: 0 0 var(--cw, 64%); scroll-snap-align: center; display: flex; flex-direction: column; gap: 6px;
+      transition: transform .35s var(--ease), opacity .35s var(--ease), border-color .35s, box-shadow .35s; transform-origin: center; cursor: pointer; }
+    .shows-track.wide .car-item { scroll-snap-align: start; }
+    .car-item .show-date { display: flex; align-items: baseline; gap: 10px; text-align: start; min-width: 0; margin-bottom: 4px; }
+    .car-item .show-day { font-size: 3rem; }
+    .car-item.is-center { cursor: default; border-color: rgba(226,185,168,.45);
+      box-shadow: 0 18px 50px -24px rgba(226,185,168,.45), 0 0 0 1px rgba(226,185,168,.08); }
+    .car-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; color: var(--text);
+      background: rgba(30,23,19,.72); border: 1px solid rgba(236,213,203,.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px -10px rgba(0,0,0,.6); transition: opacity .3s, color .3s, border-color .3s; }
+    .car-arrow:hover { color: #e2b9a8; border-color: rgba(226,185,168,.5); }
+    .car-arrow:disabled { opacity: 0; pointer-events: none; }
+    .car-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .car-prev { right: -6px; } .car-next { left: -6px; }
+    @media (min-width: 1180px) { .car-prev { right: -58px; } .car-next { left: -58px; } }
+    .shows-carousel.single .car-arrow { display: none; }
+    @media (prefers-reduced-motion: reduce) { .car-item { transition: none; } .shows-track { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -321,7 +345,11 @@
   <section id="shows-section">
     <div class="wrap">
       <h2 id="shows-title"></h2>
-      <div class="cards" id="shows"></div>
+      <div class="shows-carousel" id="shows-carousel">
+        <button class="car-arrow car-prev" type="button" aria-label="הקונצרט הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="shows-track" id="shows"></div>
+        <button class="car-arrow car-next" type="button" aria-label="הקונצרט הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
       <p id="shows-empty" style="color:var(--muted)" hidden></p>
     </div>
   </section>
@@ -401,14 +429,15 @@
         $('shows').innerHTML = shows.map(s => {
           const dt = new Date(String(s.date).slice(0,10) + 'T00:00');
           const where = [s.venue, s.city].filter(Boolean).map(esc).join(', ');
-          return `<div class="card show-card">
-            <div class="show-date"><div class="show-day">${dt.getDate()}</div><div class="show-month">${months[dt.getMonth()]}</div></div>
+          return `<div class="card show-card car-item" data-date="${esc(String(s.date).slice(0,10))}">
+            <div class="show-date"><div class="show-day">${dt.getDate()}</div><div class="show-month">${months[dt.getMonth()]} ${dt.getFullYear()}</div></div>
             <div><h3>${esc(s.title)}</h3><p>יום ${days[dt.getDay()]}${s.time ? `, <bdi>${esc(s.time)}</bdi>` : ''}${where ? `<br>${where}` : ''}</p>
             ${s.program ? `<p class="show-program">${esc(s.program)}</p>` : ''}
             ${s.ticket_link ? `<a class="btn" href="${esc(s.ticket_link)}" target="_blank" rel="noopener">${esc(s.ticket_text || 'לכרטיסים')}</a>` : ''}</div>
           </div>`;
         }).join('');
-        if (!shows.length) { $('shows-empty').textContent = d.shows_empty; $('shows-empty').hidden = false; }
+        if (!shows.length) { $('shows-empty').textContent = d.shows_empty; $('shows-empty').hidden = false; $('shows-carousel').hidden = true; }
+        else initShowsCarousel();
 
         const mus = (d.musicians || []).filter(m => m.name);
         if (mus.length) {
@@ -456,6 +485,63 @@
 
         $('footer').textContent = d.footer_text;
       });
+  </script>
+
+  <script>
+    // קרוסלת הקונצרטים: רואים 3 בבת אחת, האמצעי מודגש. גלילה באצבע + חצים ימינה ושמאלה
+    function initShowsCarousel() {
+      const box = document.getElementById('shows-carousel'), track = document.getElementById('shows');
+      const items = [...track.children], prev = box.querySelector('.car-prev'), next = box.querySelector('.car-next');
+      const GAP = 18;
+      function size() {
+        const w = track.clientWidth, wide = innerWidth >= 760;
+        // מסך רחב: 3 כרטיסים מלאים זה לצד זה. טלפון: כרטיס במרכז + קצוות של השכנים
+        const cw = wide ? (w - 2 * GAP) / 3 : w * 0.64;
+        track.style.setProperty('--cw', cw + 'px');
+        track.style.paddingInline = wide ? '0px' : ((w - cw) / 2) + 'px';
+        track.classList.toggle('wide', wide);
+      }
+      function update() {
+        const r = track.getBoundingClientRect(), c = r.left + r.width / 2;
+        items.forEach(el => {
+          const b = el.getBoundingClientRect();
+          const d = Math.min(Math.abs(b.left + b.width / 2 - c) / (b.width + GAP), 1);
+          el.style.transform = `scale(${(1 - 0.1 * d).toFixed(3)})`;
+          el.style.opacity = (1 - 0.5 * d).toFixed(3);
+          el.classList.toggle('is-center', d < 0.5);
+        });
+        const max = track.scrollWidth - track.clientWidth, pos = Math.abs(track.scrollLeft);
+        prev.disabled = pos < GAP + 4; next.disabled = pos > max - GAP - 4;
+      }
+      const step = () => track.querySelector('.car-item').getBoundingClientRect().width + GAP;
+      // ימין = קונצרט קודם, שמאל = הבא (כיוון קריאה בעברית)
+      prev.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      items.forEach(el => el.addEventListener('click', e => {
+        if (el.classList.contains('is-center') || e.target.closest('a')) return;
+        const b = el.getBoundingClientRect(), r = track.getBoundingClientRect();
+        track.scrollBy({ left: (b.left + b.width / 2) - (r.left + r.width / 2), behavior: 'smooth' });
+      }));
+      track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+      addEventListener('resize', () => { size(); update(); });
+      size();
+      // מתחילים מהקונצרט הקרוב הבא (לא מקונצרט שכבר עבר)
+      const today = new Date().toISOString().slice(0, 10);
+      const first = items.find(el => el.dataset.date >= today) || items[items.length - 1];
+      requestAnimationFrame(() => {
+        const r = track.getBoundingClientRect();
+        if (track.classList.contains('wide')) {
+          // הקונצרט הקרוב באמצע (או ראשון מימין, אם הוא הראשון ברשימה)
+          const i = Math.max(items.indexOf(first) - 1, 0), b = items[i].getBoundingClientRect();
+          track.scrollLeft += b.right - r.right;
+        } else {
+          const b = first.getBoundingClientRect();
+          track.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2);
+        }
+        update();
+      });
+      box.classList.toggle('single', items.length < 2);
+    }
   </script>
 
   <script>
