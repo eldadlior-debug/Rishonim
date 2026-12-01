@@ -384,6 +384,19 @@
       .musician:hover img { transform: scale(1.07); filter: brightness(1.1); }
     }
     @media (prefers-reduced-motion: reduce) { .musician, .musician img { transition: none; } .musician:hover, .musician:hover img { transform: none; } }
+    /* ===== במגע (טלפון/אייפד באצבע): הכרטיס "נדלק" בזמן הלחיצה, וכשהנגנים נכנסים למסך כל כרטיס נדלק פעם אחת בתורו ===== */
+    @media (hover: none) {
+      .musician { -webkit-tap-highlight-color: transparent; }
+      .musician:active, .musician.is-pressed { transform: scale(1.06); z-index: 2; transition-duration: .18s;
+        box-shadow: 0 0 0 1.5px rgba(236,213,203,.6), 0 0 34px 6px rgba(226,185,168,.55), 0 0 80px 16px rgba(196,145,127,.4); }
+      .musician:active img, .musician.is-pressed img { transform: scale(1.05); filter: brightness(1.1); }
+      .musician.glow-in { animation: musicianGlow 1.6s ease-in-out both; animation-delay: var(--gd, 0s); }
+      @keyframes musicianGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(226,185,168,0); }
+        45% { box-shadow: 0 0 0 1.5px rgba(236,213,203,.55), 0 0 30px 5px rgba(226,185,168,.5), 0 0 70px 12px rgba(196,145,127,.32); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { .musician.glow-in { animation: none; } }
   </style>
 </head>
 <body>
@@ -930,6 +943,26 @@
         if (!built) built = build(list, title, tiles, esc, rel);
         built.open(i, fromEl);
       };
+    })();
+  </script>
+  <script>
+    // במגע: כשאזור הנגנים נכנס למסך, כל כרטיס נדלק פעם אחת בתורו; ובזמן לחיצה הכרטיס גדל ונדלק לרגע לפני שהחלון נפתח
+    (function () {
+      if (!matchMedia('(hover: none)').matches) return;
+      const box = document.getElementById('musicians'); if (!box) return;
+      const ready = () => box.querySelectorAll('.musician').length;
+      const start = () => {
+        const io = new IntersectionObserver(es => {
+          if (!es.some(e => e.isIntersecting)) return;
+          io.disconnect();
+          box.querySelectorAll('.musician').forEach((m, i) => { m.style.setProperty('--gd', (i * 0.22) + 's'); m.classList.add('glow-in'); });
+        }, { threshold: 0.45 });
+        io.observe(box);
+        box.addEventListener('touchstart', e => { const m = e.target.closest('.musician'); if (m) m.classList.add('is-pressed'); }, { passive: true });
+        const off = () => box.querySelectorAll('.is-pressed').forEach(m => m.classList.remove('is-pressed'));
+        ['touchend', 'touchcancel', 'touchmove'].forEach(ev => box.addEventListener(ev, () => setTimeout(off, 120), { passive: true }));
+      };
+      (function wait(n) { ready() ? start() : n && setTimeout(() => wait(n - 1), 150); })(60);
     })();
   </script>
 </body>
