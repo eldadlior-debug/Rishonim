@@ -3,7 +3,7 @@
 ## מה זה הפרויקט
 דף נחיתה סטטי לרביעיית ראשונים (רביעיית מיתרים קלאסית). הועתק מהאתר של אנסמבל פניקס (eldadlior-debug/ensemble-phoenix) ושומר על אותו מבנה ואותה שפת עיצוב.
 הקוד בגיטהאב, והאתר מתארח בחינם ב-GitHub Pages:
-https://eldadlior-debug.github.io/Rishonim/
+https://rishonim-quartet.github.io/ (ריפו: rishonim-quartet/rishonim-quartet.github.io, בארגון rishonim-quartet)
 התוכן (טקסטים ותמונות) נשמר ב-`content/home.json` ונערך דרך פאנל ניהול בכתובת `/admin` (Sveltia CMS, כניסה עם "Sign In with Token" של גיטהאב).
 
 ## מבנה
@@ -17,7 +17,7 @@ https://eldadlior-debug.github.io/Rishonim/
 ## כן לעשות ✅
 - כל טקסט חדש בדף → להוסיף שדה ב-`content/home.json` **וגם** ב-`admin/config.yml`, כדי שיהיה ניתן לעריכה בפאנל.
 - לשמור על עברית ו-RTL, מובייל קודם.
-- להשתמש רק בנתיבים יחסיים (`content/home.json`, `images/...`) – בלי `/` בהתחלה, כי האתר יושב בתת-תיקייה `/Rishonim/` (R גדולה – הכתובת רגישה לאותיות).
+- להשתמש רק בנתיבים יחסיים (`content/home.json`, `images/...`) – בלי `/` בהתחלה, כדי שהאתר יעבוד בכל כתובת.
 - לפני כל commit: `git pull` (ליאור שומרת גם מהפאנל), כדי לא לדרוס את השינויים שלה.
 - לכל שינוי ויזואלי: להראות לליאור סרטון קצר "לפני / אחרי" ולפרסם רק אחרי אישור.
 - להסביר לליאור כל שינוי בשפה פשוטה, צעד אחרי צעד.

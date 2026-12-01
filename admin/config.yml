@@ -2,7 +2,7 @@
 # כל שמירה בפאנל = שינוי בגיטהאב = GitHub Pages מעדכן את האתר אוטומטית (חינם)
 backend:
   name: github
-  repo: eldadlior-debug/rishonim
+  repo: rishonim-quartet/rishonim-quartet.github.io
   branch: main
 
 locale: he
