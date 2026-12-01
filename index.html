@@ -374,6 +374,15 @@
       .mv-arrow { display: none; }               /* on a phone: swipe with a finger */
       .mv { --photo-h: 48vh; }
     }
+    /* ===== מעבר עכבר על נגן: התמונה גדלה מעט ומאחוריה נדלקת תאורה אחורית רכה (ורוד-אבק וקרם) ===== */
+    .musician { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease; will-change: transform; }
+    .musician img { transition: transform .6s cubic-bezier(.22,1,.36,1), filter .45s ease; }
+    @media (hover: hover) and (pointer: fine) {
+      .musician:hover, .musician:focus-visible { transform: scale(1.09); z-index: 2;
+        box-shadow: 0 0 0 1.5px rgba(236,213,203,.6), 0 0 40px 8px rgba(226,185,168,.55), 0 0 110px 22px rgba(196,145,127,.42), 0 26px 54px -18px rgba(0,0,0,.75); }
+      .musician:hover img { transform: scale(1.07); filter: brightness(1.1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .musician, .musician img { transition: none; } .musician:hover, .musician:hover img { transform: none; } }
   </style>
 </head>
 <body>
