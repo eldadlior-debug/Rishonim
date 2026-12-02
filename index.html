@@ -459,6 +459,17 @@
     /* כרטיס "הקונצרט הבא" מואר: מסגרת בהירה והילה רכה בוורוד-אבק, כמו הקונצרט המודגש בקרוסלה */
     .hero-next { background: rgba(46,34,28,.78) !important; border: 1.5px solid rgba(236,213,203,.7) !important;
       box-shadow: 0 0 0 1px rgba(226,185,168,.15), 0 0 34px 4px rgba(226,185,168,.42), 0 0 90px 14px rgba(196,145,127,.3), 0 20px 44px -20px rgba(0,0,0,.8) !important; }
+    /* בלוק הכותרת: המשפט והקו ממורכזים מתחת ל"ראשונים"; שבירת השורה במשפט נקבעת בפאנל (Enter) */
+    .hero-content > .title-block { width: fit-content; align-items: center; }
+    .hero h1 { text-align: start; }
+    .title-block > h1::after { width: 230px !important; height: 2px !important; margin: 26px auto 20px !important;
+      background: linear-gradient(90deg, rgba(196,145,127,0), #c4917f 18%, #e2b9a8 50%, #c4917f 82%, rgba(196,145,127,0)) !important; }
+    /* the subtitle never widens the block: it is centred on the title even when it is wider than "ראשונים" */
+    .hero .title-block > p#hero-subtitle { text-align: center !important; white-space: pre; max-width: none; line-height: 1.45;
+      width: 0; min-width: 100%; display: flex; justify-content: center; }
+    .title-block > h1::after { translate: var(--cx, 0px) 0; width: var(--lw, 230px) !important; }
+    @media (max-width: 759px) { .hero .title-block > p#hero-subtitle { font-size: clamp(.98rem, 4.3vw, 1.15rem) !important; } }
+    .hero .title-block > p#hero-subtitle { translate: var(--cx, 0px) 0; }
   </style>
 </head>
 <body>
@@ -1110,6 +1121,25 @@
       size(); requestAnimationFrame(update);
       box.classList.toggle('single', items.length <= (wide() ? 4 : 1));
     }
+  </script>
+
+  <script>
+    // הקו והמשפט ממורכזים בדיוק מתחת למילה האחרונה בכותרת ("ראשונים"), גם כשהשורה הראשונה רחבה יותר
+    (function () {
+      const centre = () => {
+        const t = document.getElementById('hero-title'); if (!t || !t.textContent.trim()) return;
+        const h = t.closest('h1').getBoundingClientRect();
+        const r = document.createRange(); r.selectNodeContents(t);
+        const rects = [...r.getClientRects()].filter(x => x.width > 2); if (!rects.length) return;
+        const last = rects[rects.length - 1];
+        const dx = (last.left + last.width / 2) - (h.left + h.width / 2);
+        t.closest('.title-block').style.setProperty('--cx', dx.toFixed(1) + 'px');
+        t.closest('.title-block').style.setProperty('--lw', Math.round(last.width * 1.06) + 'px');   // הקו: לכל רוחב המילה
+      };
+      const go = () => requestAnimationFrame(centre);
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(go, 50));
+      addEventListener('load', go); addEventListener('resize', go);
+    })();
   </script>
 </body>
 </html>
