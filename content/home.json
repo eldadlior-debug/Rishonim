@@ -3,11 +3,13 @@
   "hero": {
     "kicker": "",
     "title": "רביעיית ראשונים",
-    "subtitle": "",
+    "subtitle": "רביעיית מיתרים · ראשון לציון · 30 שנות נגינה משותפת",
     "image": "",
     "crop": "center",
-    "button_text": "להזמנת קונצרט",
-    "button_link": "#contact"
+    "button_text": "",
+    "button_link": "#contact",
+    "next_label": "הקונצרט הבא",
+    "next_button": "להזמנת כרטיסים"
   },
   "shows_title": "קונצרטים קרובים",
   "shows_empty": "אין כרגע קונצרטים פתוחים לקהל. אפשר להזמין אותנו לסדרה או לאירוע שלכם.",

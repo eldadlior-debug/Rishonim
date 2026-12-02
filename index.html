@@ -397,6 +397,68 @@
       }
     }
     @media (prefers-reduced-motion: reduce) { .musician.glow-in { animation: none; } }
+
+    /* ================= רענון: באנר עם כותרת ענקית בתחתית, ההופעה הבאה בבאנר, משטחים במקום כרטיסים ================= */
+    .hero { min-height: 100svh; align-items: flex-end; }
+    .hero::after { background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.45) 32%, rgba(0,0,0,.06) 70%, rgba(0,0,0,.35)) !important; }
+    .hero-bg, .hero-video { -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 30%); mask-image: linear-gradient(0deg, transparent 0, #000 30%); }
+    .hero-content { max-width: none; padding-bottom: 8vh; }
+    .hero-content { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .hero-content > .title-block { align-items: flex-start; }
+    .hero h1 { font-size: clamp(5rem, 17vw, 11.5rem); line-height: .84; letter-spacing: -.01em; width: min-content; }
+    .hero h1 span { background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.85) 50%, transparent 60%) no-repeat, linear-gradient(#fbf3ea, #fbf3ea) !important;
+      background-size: 250% 100%, 100% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; }
+    /* קו דק בין הכותרת למשפט, הכול מיושר לימין */
+    .title-block > h1::after { display: block; width: 190px; height: 1.5px; margin: 26px 0 20px; }
+    .hero .title-block > p { text-align: start; font-size: clamp(1.25rem, 2.4vw, 1.7rem); line-height: 1.35; font-weight: 600; color: #f3e9de; max-width: 26ch; }
+    .title-block > #hero-btn { margin-top: 28px; }
+    /* הקונצרט הבא: כרטיס נפרד בצד השני של הבאנר */
+    .hero-next { width: min(340px, 100%); padding: 20px 22px 22px; border-radius: 16px; background: rgba(30,23,19,.72);
+      border: 1px solid rgba(226,185,168,.38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      box-shadow: 0 18px 40px -20px rgba(0,0,0,.7); opacity: 0; animation: rise 1.2s var(--ease) 1.2s forwards; }
+    .hero-next[hidden] { display: none; }
+    .hn-label { color: #e2b9a8; font-weight: 700; font-size: .95rem; margin-bottom: 10px; }
+    .hn-body { display: flex; gap: 16px; align-items: center; }
+    .hn-d { font: 700 3.8rem/.8 'Karantina', sans-serif; color: #e2b9a8; flex: none; }
+    .hn-t { color: #bcaa9a; font-size: .9rem; line-height: 1.4; }
+    .hn-t b { display: block; color: #f3e9de; font-size: 1.15rem; margin-bottom: 2px; }
+    .hn-btn { display: block; text-align: center; margin-top: 16px; padding: 11px 18px; font-size: .95rem; }
+    h2 { font-size: clamp(3.2rem, 8vw, 5.4rem); line-height: .9; }
+    /* מה אנחנו מציעים: משטחים גדולים במקום כרטיסים קטנים */
+    .services .cards { gap: 2px; margin-inline: calc(50% - 50vw); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .services .card { border: 0; border-radius: 0; background: #271e19; padding: 56px max(4vw, 24px) 60px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .services .card h3 { font: 700 clamp(2.8rem, 5vw, 4rem)/.9 'Karantina', sans-serif; color: #e2b9a8; margin-bottom: 14px; }
+    .services .card p { max-width: 34ch; }
+    @media (max-width: 759px) {
+      .hero h1 { font-size: clamp(4.4rem, 24vw, 7.5rem); }
+      .hero-content { padding-bottom: 6vh; }
+      .hero-content { gap: 26px; } .hero-next { width: 100%; }
+    }
+    .show-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,240,225,.025); border-radius: 10px; }
+    @media (prefers-reduced-motion: reduce) { .hero-next { animation: none; opacity: 1; } }
+    /* ===== חלון הגלריה: אותו חלון כמו הנגנים, רק תמונה גדולה וכיתוב קצר מתחתיה ===== */
+    .mv-gal { --slide-w: min(92vw, 1120px); }
+    .mv-gal .mv-panel { display: block !important; }
+    .mv-gal .mv-caption { border: 0 !important; text-align: center !important; padding: 12px 18px !important; display: block !important; }
+    .mv-gal .mv-caption:empty { padding: 0 !important; }
+    .mv-gal .mv-caption p { text-align: center; }
+    /* ===== גלריה כקרוסלה ===== */
+    .gal-carousel .gal-item { margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-2); cursor: zoom-in; display: block; padding: 0;
+      border: 1px solid rgba(236,213,203,.12); }
+    .gal-carousel .gal-item img { aspect-ratio: 4/5; width: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+    .gal-carousel .gal-item:hover img { transform: scale(1.05); }
+    .gal-carousel .gal-item figcaption { padding: 10px 14px; color: var(--muted); font-size: .92rem; }
+    .gal-carousel .gal-item:focus-visible { outline: 2px solid #e2b9a8; outline-offset: 3px; }
+    .gal-carousel .shows-track.wide .car-item { scroll-snap-align: start; }
+    .gal-carousel.single .car-arrow { display: none; }
+    #gallery.gallery { display: flex; grid-template-columns: none; gap: 16px; }
+    /* קונצרטים במסך רחב: הכרטיס הראשון מימין "נתפס" לקצה */
+    #shows.wide .car-item { scroll-snap-align: start; }
+    /* "הקונצרט הבא" – כותרת גדולה וברורה בכרטיס */
+    .hn-label { font: 700 clamp(1.9rem, 3vw, 2.4rem)/1 'Karantina', sans-serif !important; color: #e2b9a8; margin-bottom: 14px !important; }
+    /* כרטיס "הקונצרט הבא" מואר: מסגרת בהירה והילה רכה בוורוד-אבק, כמו הקונצרט המודגש בקרוסלה */
+    .hero-next { background: rgba(46,34,28,.78) !important; border: 1.5px solid rgba(236,213,203,.7) !important;
+      box-shadow: 0 0 0 1px rgba(226,185,168,.15), 0 0 34px 4px rgba(226,185,168,.42), 0 0 90px 14px rgba(196,145,127,.3), 0 20px 44px -20px rgba(0,0,0,.8) !important; }
   </style>
 </head>
 <body>
@@ -416,6 +478,7 @@
         <p id="hero-subtitle"></p>
         <a class="btn" id="hero-btn" href="#contact"></a>
       </div>
+      <aside class="hero-next" id="hero-next" hidden aria-label="הקונצרט הבא"></aside>
     </div>
   </section>
 
@@ -458,7 +521,11 @@
   <section id="gallery-section" hidden>
     <div class="wrap">
       <h2 id="gallery-title"></h2>
-      <div class="gallery" id="gallery"></div>
+      <div class="shows-carousel gal-carousel" id="gallery-carousel">
+        <button class="car-arrow car-prev" type="button" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="shows-track gallery" id="gallery"></div>
+        <button class="car-arrow car-next" type="button" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -503,6 +570,19 @@
         $('shows-title').textContent = d.shows_title;
         const shows = (d.shows || []).map(s => ({ ...s, date: s.year && s.month && s.day ? `${s.year}-${s.month}-${s.day}` : s.date }))
         .filter(s => s.date).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        (function () {   // הקונצרט הבא – כרטיס נפרד בבאנר, מחושב אוטומטית מרשימת הקונצרטים
+          const today = new Date().toISOString().slice(0, 10);
+          const nx = shows.find(s => String(s.date).slice(0, 10) >= today), box = $('hero-next');
+          if (!nx || !box) return;
+          const dt = new Date(String(nx.date).slice(0, 10) + 'T00:00');
+          const where = [nx.venue, nx.city].filter(Boolean).map(esc).join(', ');
+          const link = nx.ticket_link ? `href="${esc(nx.ticket_link)}" target="_blank" rel="noopener"` : 'href="#shows-section"';
+          box.innerHTML = `<div class="hn-label">${esc(d.hero.next_label || '')}</div>` +
+            `<div class="hn-body"><span class="hn-d">${dt.getDate()}.${dt.getMonth() + 1}</span>` +
+            `<span class="hn-t"><b>${esc(nx.title || '')}</b>${months[dt.getMonth()]} ${dt.getFullYear()}${where ? ' · ' + where : ''}</span></div>` +
+            (d.hero.next_button ? `<a class="btn hn-btn" ${link}>${esc(d.hero.next_button)}</a>` : '');
+          box.hidden = false;
+        })();
         $('shows').innerHTML = shows.map(s => {
           const dt = new Date(String(s.date).slice(0,10) + 'T00:00');
           const where = [s.venue, s.city].filter(Boolean).map(esc).join(', ');
@@ -538,9 +618,20 @@
 
         $('gallery-section').hidden = !(d.gallery || []).filter(g => g.image).length;
         $('gallery-title').textContent = d.gallery_title;
-        $('gallery').innerHTML = (d.gallery || []).map(g =>
-          `<figure><img src="${esc(rel(g.image))}" alt="${esc(g.caption)}" loading="lazy" style="object-position:${posOf(g)}">
+        const gal = (d.gallery || []).filter(g => g.image);
+        $('gallery').innerHTML = gal.map((g, i) =>
+          `<figure class="car-item gal-item" data-i="${i}" tabindex="0" role="button" aria-label="${esc(g.caption || 'תמונה')} – פתיחה בגדול"><img src="${esc(rel(g.image))}" alt="${esc(g.caption)}" loading="lazy" style="object-position:${posOf(g)}">
            ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
+        if (gal.length) {
+          const tiles = [...$('gallery').querySelectorAll('.gal-item')];
+          const list = gal.map(g => ({ name: g.caption || '', image: g.image }));
+          tiles.forEach((t, i) => {
+            const go = () => openGalleryViewer(list, d.gallery_title || 'גלריה', tiles, i, t, esc, rel);
+            t.addEventListener('click', e => { if (t.classList.contains('is-center') || matchMedia('(min-width: 760px)').matches) go(); });
+            t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+          });
+          initGalleryCarousel();
+        }
 
         const c = d.contact || {};
         $('contact-title').textContent = c.title;
@@ -562,34 +653,44 @@
       const box = document.getElementById('shows-carousel'), track = document.getElementById('shows');
       const items = [...track.children], prev = box.querySelector('.car-prev'), next = box.querySelector('.car-next');
       const GAP = 18;
+      const wide = () => innerWidth >= 760;
+      // מסך רחב: 3 כרטיסים מלאים, הראשון מימין מודגש וגוללים שמאלה לבאים. טלפון: כרטיס במרכז + קצוות של השכנים
       function size() {
-        const w = track.clientWidth, wide = innerWidth >= 760;
-        // מסך רחב: 3 כרטיסים מלאים זה לצד זה. טלפון: כרטיס במרכז + קצוות של השכנים
-        const cw = wide ? (w - 2 * GAP) / 3 : w * 0.64;
+        const w = track.clientWidth;
+        const cw = wide() ? (w - 2 * GAP) / 3 : w * 0.64;
         track.style.setProperty('--cw', cw + 'px');
-        // ריווח בקצוות כדי שגם הקונצרט הראשון והאחרון יוכלו לעמוד באמצע
-        track.style.paddingInline = ((w - cw) / 2) + 'px';
+        track.style.paddingInline = wide() ? '0px' : ((w - cw) / 2) + 'px';
+        track.classList.toggle('wide', wide());
       }
+      // the highlighted card: on wide screens the one at the right edge (start), on phones the one in the middle
+      const anchorX = r => wide() ? r.right : r.left + r.width / 2;
+      const cardX = b => wide() ? b.right : b.left + b.width / 2;
       function update() {
-        const r = track.getBoundingClientRect(), c = r.left + r.width / 2;
+        const r = track.getBoundingClientRect(), ax = anchorX(r);
         items.forEach(el => {
           const b = el.getBoundingClientRect();
-          const d = Math.min(Math.abs(b.left + b.width / 2 - c) / (b.width + GAP), 1);
-          el.style.transform = `scale(${(1 - 0.1 * d).toFixed(3)})`;
-          el.style.opacity = (1 - 0.5 * d).toFixed(3);
+          const d = Math.min(Math.abs(cardX(b) - ax) / (b.width + GAP), 1);
+          const k = wide() ? 0.05 : 0.1, o = wide() ? 0.35 : 0.5;
+          el.style.transform = `scale(${(1 - k * d).toFixed(3)})`;
+          el.style.opacity = (1 - o * d).toFixed(3);
           el.classList.toggle('is-center', d < 0.5);
         });
         const max = track.scrollWidth - track.clientWidth, pos = Math.abs(track.scrollLeft);
-        prev.disabled = pos < GAP + 4; next.disabled = pos > max - GAP - 4;
+        const edge = wide() ? 4 : GAP + 4;
+        prev.disabled = pos < edge; next.disabled = pos > max - edge;
       }
       const step = () => track.querySelector('.car-item').getBoundingClientRect().width + GAP;
       // ימין = קונצרט קודם, שמאל = הבא (כיוון קריאה בעברית)
       prev.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
       next.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      const bring = (el, smooth) => {   // bring a card to the highlighted position
+        const b = el.getBoundingClientRect(), r = track.getBoundingClientRect();
+        const dx = cardX(b) - anchorX(r);
+        smooth ? track.scrollBy({ left: dx, behavior: 'smooth' }) : (track.scrollLeft += dx);
+      };
       items.forEach(el => el.addEventListener('click', e => {
         if (el.classList.contains('is-center') || e.target.closest('a')) return;
-        const b = el.getBoundingClientRect(), r = track.getBoundingClientRect();
-        track.scrollBy({ left: (b.left + b.width / 2) - (r.left + r.width / 2), behavior: 'smooth' });
+        bring(el, true);
       }));
       track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
       addEventListener('resize', () => { size(); update(); });
@@ -597,12 +698,7 @@
       // מתחילים מהקונצרט הקרוב הבא (לא מקונצרט שכבר עבר)
       const today = new Date().toISOString().slice(0, 10);
       const first = items.find(el => el.dataset.date >= today) || items[items.length - 1];
-      requestAnimationFrame(() => {
-        const r = track.getBoundingClientRect();
-        const b = first.getBoundingClientRect();
-        track.scrollLeft += (b.left + b.width / 2) - (r.left + r.width / 2);
-        update();
-      });
+      requestAnimationFrame(() => { bring(first, false); update(); });
       box.classList.toggle('single', items.length < 2);
     }
   </script>
@@ -748,7 +844,8 @@
        וגלילה בין כל הנגנים – בדיוק כמו "נחשו ממה עשוי הצליל" באפליקציית הפולי.
        הכרטיס "צומח" מהמקום שלו למסך מלא; השכנים קטנים ועמומים יותר בצדדים.
        מעבר: אצבע, שתי אצבעות על משטח מגע, חיצים במסך או במקלדת. סגירה: ✕, Esc, לחיצה בחוץ או החלקה למטה. */
-    window.openMusicianViewer = (function () {
+    // one factory, two viewers: musicians (photo + bio) and gallery (large photo + caption)
+    const makeViewer = function (kind) {
       let built = null;
       const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
       const pad = n => String(n).padStart(2, '0');
@@ -768,7 +865,7 @@
 
       function build(list, title, tiles, esc, rel) {
         const ov = document.createElement('div');
-        ov.className = 'mv'; ov.hidden = true;
+        ov.className = 'mv' + (kind === 'gallery' ? ' mv-gal' : ''); ov.hidden = true;
         ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', title);
         ov.innerHTML = `
           <div class="mv-head">
@@ -776,8 +873,8 @@
             <div class="mv-title"><span class="mv-count" dir="ltr"></span><span>${esc(title)}</span></div>
           </div>
           <div class="mv-track"></div>
-          <button class="mv-arrow mv-next" type="button" aria-label="הנגן הבא"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="mv-arrow mv-prev" type="button" aria-label="הנגן הקודם"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+          <button class="mv-arrow mv-next" type="button" aria-label="${kind === 'gallery' ? 'התמונה הבאה' : 'הנגן הבא'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="mv-arrow mv-prev" type="button" aria-label="${kind === 'gallery' ? 'התמונה הקודמת' : 'הנגן הקודם'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
         document.body.appendChild(ov);
         const track = ov.querySelector('.mv-track'), countEl = ov.querySelector('.mv-count');
         const slides = list.map(m => {
@@ -785,7 +882,7 @@
           s.className = 'mv-slide';
           s.innerHTML = `<div class="mv-panel">
               <div class="mv-photo">${m.image ? `<img src="${esc(rel(m.image))}" alt="${esc(m.name)}">` : ''}</div>
-              <div class="mv-caption"><h3>${esc(m.name)}</h3>${m.bio ? `<p>${esc(m.bio)}</p>` : ''}</div>
+              ${kind === 'gallery' ? `<div class="mv-caption">${m.name ? `<p>${esc(m.name)}</p>` : ''}</div>` : `<div class="mv-caption"><h3>${esc(m.name)}</h3>${m.bio ? `<p>${esc(m.bio)}</p>` : ''}</div>`}
             </div>`;
           track.appendChild(s);
           return s;
@@ -795,6 +892,11 @@
         function fit() {
           const head = ov.querySelector('.mv-head').offsetHeight;
           const avail = innerHeight - head - 56;                       // room for one card (track padding + margins)
+          if (kind === 'gallery') {                                    // gallery: the photo takes all the room, the caption (if any) sits under it
+            slides.forEach(s => { const cap = s.querySelector('.mv-caption'); cap.style.maxHeight = 'none';
+              s.style.setProperty('--ph', Math.round(avail - cap.offsetHeight) + 'px'); });
+            return;
+          }
           if (matchMedia('(min-width: 900px) and (min-aspect-ratio: 5/4)').matches) {
             // side by side: the card is as tall as the bio needs (at least a nice photo height, at most the screen)
             slides.forEach(s => {
@@ -943,7 +1045,9 @@
         if (!built) built = build(list, title, tiles, esc, rel);
         built.open(i, fromEl);
       };
-    })();
+    };
+    window.openMusicianViewer = makeViewer('musicians');
+    window.openGalleryViewer = makeViewer('gallery');
   </script>
   <script>
     // במגע: כשאזור הנגנים נכנס למסך, כל כרטיס נדלק פעם אחת בתורו; ובזמן לחיצה הכרטיס גדל ונדלק לרגע לפני שהחלון נפתח
@@ -964,6 +1068,48 @@
       };
       (function wait(n) { ready() ? start() : n && setTimeout(() => wait(n - 1), 150); })(60);
     })();
+  </script>
+
+  <script>
+    // גלריה: קרוסלה כמו הקונצרטים. במחשב/אייפד לרוחב 4 תמונות, בטלפון תמונה במרכז + קצוות השכנות. לחיצה פותחת בגדול
+    function initGalleryCarousel() {
+      const box = document.getElementById('gallery-carousel'), track = document.getElementById('gallery');
+      const items = [...track.children], prev = box.querySelector('.car-prev'), next = box.querySelector('.car-next');
+      const GAP = 16;
+      const wide = () => innerWidth >= 760;
+      function size() {
+        const w = track.clientWidth;
+        const cw = wide() ? (w - 3 * GAP) / 4 : w * 0.72;
+        track.style.setProperty('--cw', cw + 'px');
+        track.style.paddingInline = wide() ? '0px' : ((w - cw) / 2) + 'px';
+        track.classList.toggle('wide', wide());
+      }
+      function update() {
+        const r = track.getBoundingClientRect(), c = r.left + r.width / 2;
+        items.forEach(el => {
+          if (wide()) { el.style.transform = ''; el.style.opacity = ''; el.classList.remove('is-center'); return; }
+          const b = el.getBoundingClientRect();
+          const d = Math.min(Math.abs(b.left + b.width / 2 - c) / (b.width + GAP), 1);
+          el.style.transform = `scale(${(1 - 0.1 * d).toFixed(3)})`;
+          el.style.opacity = (1 - 0.5 * d).toFixed(3);
+          el.classList.toggle('is-center', d < 0.5);
+        });
+        const max = track.scrollWidth - track.clientWidth, pos = Math.abs(track.scrollLeft);
+        prev.disabled = pos < 4; next.disabled = pos > max - 4;
+      }
+      const step = () => items[0].getBoundingClientRect().width + GAP;
+      prev.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      items.forEach(el => el.addEventListener('click', () => {
+        if (wide() || el.classList.contains('is-center')) return;
+        const b = el.getBoundingClientRect(), r = track.getBoundingClientRect();
+        track.scrollBy({ left: (b.left + b.width / 2) - (r.left + r.width / 2), behavior: 'smooth' });
+      }));
+      track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+      addEventListener('resize', () => { size(); update(); });
+      size(); requestAnimationFrame(update);
+      box.classList.toggle('single', items.length <= (wide() ? 4 : 1));
+    }
   </script>
 </body>
 </html>

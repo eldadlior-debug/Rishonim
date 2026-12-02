@@ -44,6 +44,8 @@ collections:
                   - { label: "למעלה מימין", value: "top-right" }
                   - { label: "למטה משמאל", value: "bottom-left" }
                   - { label: "למטה מימין", value: "bottom-right" }
+              - { name: "next_label", label: "כותרת לכרטיס \"הקונצרט הבא\" בבאנר", widget: "string", required: false }
+              - { name: "next_button", label: "טקסט הכפתור בכרטיס הקונצרט הבא (להשאיר ריק כדי להסתיר)", widget: "string", required: false }
               - { name: "button_text", label: "טקסט הכפתור (להשאיר ריק כדי להסתיר את הכפתור)", widget: "string", required: false }
               - { name: "button_link", label: "קישור הכפתור", widget: "string", default: "#contact" }
 
